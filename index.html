@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Njuguna’s Spare Parts</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: auto; padding: 16px; background: white; color: black; }
+    [hidden] { display: none !important; }
+    h1 { font-size: 22px; border-bottom: 3px solid #c9a227; padding-bottom: 8px; }
+    input, select, button { width: 100%; box-sizing: border-box; padding: 12px; margin: 4px 0; font-size: 16px; }
+    button { background: black; color: #d4af37; border: 1px solid #c9a227; border-radius: 8px; }
+    nav { display: flex; gap: 2px; }
+    nav button { font-size: 13px; padding: 10px 2px; }
+    input[type="checkbox"] { width: auto; }
+    .row { border-bottom: 1px solid #c9a227; padding: 8px 0; }
+    .low { color: #b00020; }
+    #greet {
+  text-align: center;
+  min-height: 90vh;
+  box-sizing: border-box;
+  padding-top: 30vh;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='180' fill='none' stroke='%23c9a227' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='0.35'><circle cx='30' cy='60' r='18'/><circle cx='100' cy='60' r='18'/><path d='M30 60L52 38H78L100 60M52 38L65 60H30M78 38L72 22H84M45 34H62'/><path d='M130 150L165 115M165 115a12 12 0 1 0 6-18l-2 10 8 8 10-2a12 12 0 0 1-22 2'/><path d='M45 120l17 10v20l-17 10-17-10v-20z'/><circle cx='45' cy='140' r='7'/></svg>");
+}
+  </style>
+</head>
+<body>
+  <div id="greet">
+    <h2 id="greeting">Welcome Njuguna</h2>
+    <button id="start">Start selling</button>
+  </div>
+
+  <main hidden>
+    <h1>Njuguna’s Motorcycle Spare Parts</h1>
+    <nav>
+      <button data-tab="sell">Sell</button>
+      <button data-tab="stock">Stock</button>
+      <button data-tab="debts">Debts</button>
+      <button data-tab="expenses">Expenses</button>
+      <button data-tab="today">Today</button>
+    </nav>
+
+    <section id="sell">
+      <form id="saleForm">
+        <select id="item" required></select>
+        <input id="saleQty" type="number" min="1" step="1" placeholder="Quantity" required>
+        <input id="price" type="number" min="0" placeholder="Price each (change for discount)" required>
+        <select id="method"><option>Cash</option><option>M-Pesa</option></select>
+        <input id="paid" type="number" min="0" placeholder="Amount paid now (blank = full)">
+        <label><input id="confirmed" type="checkbox"> M-Pesa received</label>
+        <input id="customer" placeholder="Customer name (if balance)">
+        <input id="phone" type="tel" placeholder="Customer phone (if balance)">
+        <button>Record sale</button>
+      </form>
+      <div id="receipt"></div>
+    </section>
+
+    <section id="stock" hidden>
+      <form id="itemForm">
+        <input id="name" placeholder="Part name" required>
+        <input id="model" placeholder="Bike model" required>
+        <input id="buy" type="number" min="0" placeholder="Buying price" required>
+        <input id="sellPrice" type="number" min="0" placeholder="Selling price" required>
+        <input id="qty" type="number" min="0" step="1" placeholder="Quantity in stock" required>
+        <input id="low" type="number" min="0" step="1" placeholder="Warn when stock reaches" required>
+        <button>Save part</button>
+        <button type="reset">Clear</button>
+      </form>
+      <input id="search" placeholder="Search parts">
+      <div id="list"></div>
+    </section>
+
+    <section id="debts" hidden><div id="debtList"></div></section>
+
+    <section id="expenses" hidden>
+      <form id="expenseForm">
+        <select id="category"><option>Rent</option><option>Transport</option><option>Restocking</option><option>Other</option></select>
+        <input id="note" placeholder="Note (optional)">
+        <input id="expAmount" type="number" min="1" placeholder="Amount (KSh)" required>
+        <select id="expMethod"><option>Cash</option><option>M-Pesa</option></select>
+        <button>Save expense</button>
+      </form>
+      <div id="expenseList"></div>
+    </section>
+
+    <section id="today" hidden>
+      <div id="summary"></div>
+      <form id="countForm">
+        <input id="float" type="number" min="0" placeholder="Cash at opening" required>
+        <input id="counted" type="number" min="0" placeholder="Cash counted now" required>
+        <button>Check cash</button>
+      </form>
+      <p id="cashResult"></p>
+      <div id="saleList"></div>
+      <button id="export">Download backup</button>
+      <label>Restore backup <input id="import" type="file" accept=".json"></label>
+    </section>
+  </main>
+  <script src="dexie.min.js"></script>
+  <script src="app.js"></script>
+  <script src="menu.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
